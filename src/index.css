@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Exact Aus Pure Foods Logo Colour System (#018340 & Light Green #00A14E) */
+  --color-logo-green: #018340;
+  --color-logo-light: #00A14E;
+  --color-logo-deep: #006631;
+  --color-mint-surface: #F2FAF5;
+  --color-mint-tint: #E5F5EC;
+  --color-mint-border: #CFEAD9;
+  --color-brand-gold: #C6A45C;
+  --color-ink: #111C16;
+  --color-muted: #4A5D52;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: #111c16;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-serif);
+}
+
+/* Crisp subtle dot pattern using exact logo mint */
+.bg-grain {
+  background-image: radial-gradient(rgba(1, 131, 64, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar matched to logo green */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F2FAF5;
+}
+::-webkit-scrollbar-thumb {
+  background: #00A14E;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #018340;
+}
