@@ -56,7 +56,7 @@ export const ProductsPage: React.FC = () => {
       </section>
 
       {/* Filter & Search Bar */}
-      <section className="py-8 bg-[#E7F5EC] border-b border-[#CFEAD9]/30 sticky top-[104px] z-30">
+      <section className="py-4 bg-[#F2FAF5]/95 backdrop-blur-md border-b border-[#DCEBE2] sticky top-[72px] z-30 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
           {/* Category Pills */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
@@ -65,10 +65,10 @@ export const ProductsPage: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                className={`px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#018340] text-white shadow-sm'
-                    : 'bg-white text-[#111C16] border border-[#CFEAD9]/40 hover:border-[#018340]'
+                    ? 'bg-[#018340] text-white'
+                    : 'bg-white text-[#111C16] border border-[#CFEAD9] hover:border-[#00A14E]'
                 }`}
               >
                 {cat}
@@ -84,7 +84,7 @@ export const ProductsPage: React.FC = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search atta, besan, ragi..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#CFEAD9]/50 text-sm focus:outline-none focus:border-[#018340]"
+              className="w-full pl-10 pr-4 py-2 rounded-lg bg-white border border-[#CFEAD9] text-sm focus:outline-none focus:border-[#018340]"
             />
           </div>
         </div>

@@ -7,6 +7,7 @@ import { Footer } from './components/Footer';
 import { ToastContainer } from './components/ToastContainer';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { CinemaCurtainLoader } from './components/CinemaCurtainLoader';
+import { LocationGateModal } from './components/LocationGateModal';
 
 // Code-split every route & non-critical modal so initial load fetches only what is needed
 const HomePage = lazy(() =>
@@ -114,11 +115,20 @@ const RouteContent: React.FC<{ onMounted: () => void }> = ({ onMounted }) => {
 
 export function App() {
   const [routeReady, setRouteReady] = useState(false);
+  const [curtainOpened, setCurtainOpened] = useState(false);
+  const [locationSelected, setLocationSelected] = useState(false);
 
   return (
     <StoreProvider>
       <BrowserRouter>
-        <CinemaCurtainLoader routeReady={routeReady} />
+        <CinemaCurtainLoader
+          routeReady={routeReady}
+          onCurtainOpened={() => setCurtainOpened(true)}
+        />
+        <LocationGateModal
+          open={curtainOpened && !locationSelected}
+          onComplete={() => setLocationSelected(true)}
+        />
         <ScrollToTop />
         <div className="min-h-screen flex flex-col bg-[#F8FBF9] text-[#111C16]">
           <Navbar />

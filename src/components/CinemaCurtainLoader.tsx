@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface CinemaCurtainLoaderProps {
@@ -37,6 +37,14 @@ export const CinemaCurtainLoader: React.FC<CinemaCurtainLoaderProps> = ({
   const [assetsReady, setAssetsReady] = useState(false);
   const [isLifting, setIsLifting] = useState(false);
   const [isDone, setIsDone] = useState(false);
+  const openedRef = useRef(false);
+
+  const notifyOpened = () => {
+    if (openedRef.current) return;
+    openedRef.current = true;
+    setIsDone(true);
+    onCurtainOpened?.();
+  };
 
   useEffect(() => {
     if (isDone) return;
@@ -120,15 +128,25 @@ export const CinemaCurtainLoader: React.FC<CinemaCurtainLoaderProps> = ({
     return () => clearTimeout(liftTimer);
   }, [assetsReady, routeReady, isLifting, isDone]);
 
+  useEffect(() => {
+    if (isDone && !openedRef.current) {
+      openedRef.current = true;
+      onCurtainOpened?.();
+    }
+  }, [isDone, onCurtainOpened]);
+
+  useEffect(() => {
+    if (!isLifting) return;
+    const t = setTimeout(() => {
+      notifyOpened();
+    }, 620);
+    return () => clearTimeout(t);
+  }, [isLifting]);
+
   if (isDone) return null;
 
   return (
-    <AnimatePresence
-      onExitComplete={() => {
-        setIsDone(true);
-        onCurtainOpened?.();
-      }}
-    >
+    <AnimatePresence onExitComplete={notifyOpened}>
       {!isLifting && (
         <motion.div
           key="clean-brand-curtain"
